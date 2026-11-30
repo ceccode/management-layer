@@ -1,15 +1,52 @@
 {
-  "generated_at_utc": "2026-11-23T19:01:52.451Z",
+  "generated_at_utc": "2026-11-30T19:59:44.288Z",
   "version": 1,
   "latest": {
-    "date": "2026-11-23",
+    "date": "2026-11-30",
     "paths": {
-      "markdown": "reports/2026-11-23.management-layer.md",
-      "telegram": "telegram/2026-11-23.management-layer.telegram.md",
-      "json": "data/2026-11-23.management-layer.json"
+      "markdown": "reports/2026-11-30.management-layer.md",
+      "telegram": "telegram/2026-11-30.management-layer.telegram.md",
+      "json": "data/2026-11-30.management-layer.json"
     }
   },
   "reports": [
+    {
+      "date": "2026-11-30",
+      "title": "The Management Layer — 2026-11-30",
+      "paths": {
+        "markdown": "reports/2026-11-30.management-layer.md",
+        "telegram": "telegram/2026-11-30.management-layer.telegram.md",
+        "json": "data/2026-11-30.management-layer.json"
+      },
+      "excerpt": "La raccolta del 30 novembre comprende 63 articoli e 2 discussioni da 24 fonti; l’analisi si concentra sui 10 articoli e sui 2 thread in evidenza.  \nTre pezzi di LeadDev distinguono altrettante ques...",
+      "topLinks": [
+        {
+          "title": "How to Expand Your Leadership Range as an Engineering Leader",
+          "url": "https://newsletter.eng-leadership.com/p/how-to-expand-your-leadership-range",
+          "source": "Engineering Leadership (Gregor Ojstersek)"
+        },
+        {
+          "title": "AI agents have production access but no manager",
+          "url": "https://leaddev.com/management/ai-agents-have-production-access-but-no-manager",
+          "source": "LeadDev"
+        },
+        {
+          "title": "Engineering leaders can’t prove AI is paying off",
+          "url": "https://leaddev.com/leadership/engineering-leaders-cant-prove-ai-is-paying-off",
+          "source": "LeadDev"
+        },
+        {
+          "title": "Code ownership is eroding",
+          "url": "https://leaddev.com/software-quality/code-ownership-is-eroding",
+          "source": "LeadDev"
+        },
+        {
+          "title": "Research: When Leaders Practice Gratitude, It Spreads Through Their Organization",
+          "url": "https://hbr.org/2026/11/research-when-leaders-practice-gratitude-it-spreads-through-their-organization",
+          "source": "Harvard Business Review"
+        }
+      ]
+    },
     {
       "date": "2026-11-23",
       "title": "The Management Layer — 2026-11-23",
