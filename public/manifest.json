@@ -1,15 +1,52 @@
 {
-  "generated_at_utc": "2026-11-30T19:59:44.288Z",
+  "generated_at_utc": "2026-12-07T20:33:38.372Z",
   "version": 1,
   "latest": {
-    "date": "2026-11-30",
+    "date": "2026-12-07",
     "paths": {
-      "markdown": "reports/2026-11-30.management-layer.md",
-      "telegram": "telegram/2026-11-30.management-layer.telegram.md",
-      "json": "data/2026-11-30.management-layer.json"
+      "markdown": "reports/2026-12-07.management-layer.md",
+      "telegram": "telegram/2026-12-07.management-layer.telegram.md",
+      "json": "data/2026-12-07.management-layer.json"
     }
   },
   "reports": [
+    {
+      "date": "2026-12-07",
+      "title": "The Management Layer — 2026-12-07",
+      "paths": {
+        "markdown": "reports/2026-12-07.management-layer.md",
+        "telegram": "telegram/2026-12-07.management-layer.telegram.md",
+        "json": "data/2026-12-07.management-layer.json"
+      },
+      "excerpt": "La raccolta del 7 dicembre comprende 90 articoli e 2 discussioni da 24 fonti; l’analisi si concentra sui 10 articoli e sui 2 thread in evidenza.  \nLa produttività ricorre per la terza settimana: do...",
+      "topLinks": [
+        {
+          "title": "You’re measuring the wrong velocity",
+          "url": "https://leaddev.com/velocity/youre-measuring-the-wrong-velocity",
+          "source": "LeadDev"
+        },
+        {
+          "title": "The “Invisible Anxiety” Fueling Remote Employees’ Communication",
+          "url": "https://hbr.org/2026/12/the-invisible-anxiety-fueling-remote-employees-communication",
+          "source": "Harvard Business Review"
+        },
+        {
+          "title": "Judgment checkpoints: Using AI feedback to turn tacit knowledge into explicit knowledge",
+          "url": "https://www.thoughtworks.com/insights/articles/judgment-checkpoints",
+          "source": "Thoughtworks Insights"
+        },
+        {
+          "title": "Strategic capability ownership",
+          "url": "https://www.thoughtworks.com/insights/blog/machine-learning-and-ai/strategic-capability-ownership",
+          "source": "Thoughtworks Insights"
+        },
+        {
+          "title": "AI won't replace project managers, but it is reshaping how work gets done",
+          "url": "https://stackoverflow.blog/2026/12/07/ai-won-t-replace-project-managers-but-it-is-reshaping-how-work-gets-done/",
+          "source": "Stack Overflow Blog"
+        }
+      ]
+    },
     {
       "date": "2026-11-30",
       "title": "The Management Layer — 2026-11-30",
