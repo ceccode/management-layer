@@ -1,15 +1,52 @@
 {
-  "generated_at_utc": "2026-12-07T20:33:38.372Z",
+  "generated_at_utc": "2026-12-15T03:15:37.023Z",
   "version": 1,
   "latest": {
-    "date": "2026-12-07",
+    "date": "2026-12-15",
     "paths": {
-      "markdown": "reports/2026-12-07.management-layer.md",
-      "telegram": "telegram/2026-12-07.management-layer.telegram.md",
-      "json": "data/2026-12-07.management-layer.json"
+      "markdown": "reports/2026-12-15.management-layer.md",
+      "telegram": "telegram/2026-12-15.management-layer.telegram.md",
+      "json": "data/2026-12-15.management-layer.json"
     }
   },
   "reports": [
+    {
+      "date": "2026-12-15",
+      "title": "The Management Layer — 2026-12-15",
+      "paths": {
+        "markdown": "reports/2026-12-15.management-layer.md",
+        "telegram": "telegram/2026-12-15.management-layer.telegram.md",
+        "json": "data/2026-12-15.management-layer.json"
+      },
+      "excerpt": "La raccolta del 15 dicembre comprende 82 articoli e 2 discussioni da 24 fonti; l’analisi si concentra sui 10 articoli e sui 2 thread in evidenza.  \nLeadDev accosta due problemi di formazione: il pe...",
+      "topLinks": [
+        {
+          "title": "AI coding tools broke the engineering career ladder",
+          "url": "https://leaddev.com/ai/ai-coding-tools-broke-the-engineering-career-ladder",
+          "source": "LeadDev"
+        },
+        {
+          "title": "Engineering has an agent ownership problem",
+          "url": "https://leaddev.com/ai/engineering-has-an-agent-ownership-problem",
+          "source": "LeadDev"
+        },
+        {
+          "title": "AI onboarding skips the mental model",
+          "url": "https://leaddev.com/management/ai-onboarding-skips-the-mental-model",
+          "source": "LeadDev"
+        },
+        {
+          "title": "When AI Is (and Isn’t) the Right Tool for Understanding Employee Feedback",
+          "url": "https://hbr.org/2026/12/when-ai-is-and-isnt-the-right-tool-for-understanding-employee-feedback",
+          "source": "Harvard Business Review"
+        },
+        {
+          "title": "Inside Bairong’s Bet on a Performance-Based AI Workforce",
+          "url": "https://hbr.org/podcast/2026/12/inside-bairongs-bet-on-a-performance-based-ai-workforce",
+          "source": "Harvard Business Review"
+        }
+      ]
+    },
     {
       "date": "2026-12-07",
       "title": "The Management Layer — 2026-12-07",
