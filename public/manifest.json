@@ -1,15 +1,52 @@
 {
-  "generated_at_utc": "2026-12-15T03:15:37.023Z",
+  "generated_at_utc": "2026-12-21T16:41:44.123Z",
   "version": 1,
   "latest": {
-    "date": "2026-12-15",
+    "date": "2026-12-21",
     "paths": {
-      "markdown": "reports/2026-12-15.management-layer.md",
-      "telegram": "telegram/2026-12-15.management-layer.telegram.md",
-      "json": "data/2026-12-15.management-layer.json"
+      "markdown": "reports/2026-12-21.management-layer.md",
+      "telegram": "telegram/2026-12-21.management-layer.telegram.md",
+      "json": "data/2026-12-21.management-layer.json"
     }
   },
   "reports": [
+    {
+      "date": "2026-12-21",
+      "title": "The Management Layer — 2026-12-21",
+      "paths": {
+        "markdown": "reports/2026-12-21.management-layer.md",
+        "telegram": "telegram/2026-12-21.management-layer.telegram.md",
+        "json": "data/2026-12-21.management-layer.json"
+      },
+      "excerpt": "La raccolta del 21 dicembre comprende 85 articoli e una discussione da 24 fonti; l’analisi si concentra sui 10 articoli e sul thread in evidenza.  \nNel caso OpenAI riportato da InfoQ, il collo di b...",
+      "topLinks": [
+        {
+          "title": "AI speed is burning out engineering teams",
+          "url": "https://leaddev.com/leadership/ai-speed-is-burning-out-engineering-teams",
+          "source": "LeadDev"
+        },
+        {
+          "title": "OpenAI at QCon AI NY 2026: How AI Reshapes Organizations",
+          "url": "https://www.infoq.com/news/2026/12/openai-software-factory/",
+          "source": "InfoQ Culture & Methods"
+        },
+        {
+          "title": "Research: Feedback Can Backfire When It’s Too Specific",
+          "url": "https://hbr.org/2026/12/research-feedback-can-backfire-when-its-too-specific",
+          "source": "Harvard Business Review"
+        },
+        {
+          "title": "Feature management in the age of AI",
+          "url": "https://refactoring.fm/p/how-to-separate-deploy-and-release",
+          "source": "Refactoring (Luca Rossi)"
+        },
+        {
+          "title": "Has evaluating engineering performance changed in 2026?",
+          "url": "https://lethain.com/eval-eng-perf-2026/",
+          "source": "Irrational Exuberance (Will Larson)"
+        }
+      ]
+    },
     {
       "date": "2026-12-15",
       "title": "The Management Layer — 2026-12-15",
