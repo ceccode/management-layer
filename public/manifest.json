@@ -1,15 +1,52 @@
 {
-  "generated_at_utc": "2026-12-21T16:41:44.123Z",
+  "generated_at_utc": "2026-12-28T17:32:11.533Z",
   "version": 1,
   "latest": {
-    "date": "2026-12-21",
+    "date": "2026-12-28",
     "paths": {
-      "markdown": "reports/2026-12-21.management-layer.md",
-      "telegram": "telegram/2026-12-21.management-layer.telegram.md",
-      "json": "data/2026-12-21.management-layer.json"
+      "markdown": "reports/2026-12-28.management-layer.md",
+      "telegram": "telegram/2026-12-28.management-layer.telegram.md",
+      "json": "data/2026-12-28.management-layer.json"
     }
   },
   "reports": [
+    {
+      "date": "2026-12-28",
+      "title": "The Management Layer — 2026-12-28",
+      "paths": {
+        "markdown": "reports/2026-12-28.management-layer.md",
+        "telegram": "telegram/2026-12-28.management-layer.telegram.md",
+        "json": "data/2026-12-28.management-layer.json"
+      },
+      "excerpt": "La raccolta del 28 dicembre comprende 47 articoli e 4 discussioni da 24 fonti; l’analisi si concentra sui 10 articoli e sui 3 thread in evidenza.  \nDopo due settimane dedicate a come si forma il gi...",
+      "topLinks": [
+        {
+          "title": "Presentation: All Tech Debt is NOT Created Equal",
+          "url": "https://www.infoq.com/presentations/prioritizing-technical-debt-business-case/",
+          "source": "InfoQ Culture & Methods"
+        },
+        {
+          "title": "Our Favorite Management Tips of 2026",
+          "url": "https://hbr.org/2026/12/our-favorite-management-tips-of-2026",
+          "source": "Harvard Business Review"
+        },
+        {
+          "title": "AI makes engineers look more senior than they are",
+          "url": "https://leaddev.com/ai/ai-makes-engineers-look-more-senior-than-they-are",
+          "source": "LeadDev"
+        },
+        {
+          "title": "The Pragmatic Engineer essay challenge: category winners and essays worth reading (Part 2)",
+          "url": "https://newsletter.pragmaticengineer.com/p/essay-challenge-part-2",
+          "source": "The Pragmatic Engineer"
+        },
+        {
+          "title": "A Markdown file isn’t a guardrail",
+          "url": "https://stackoverflow.blog/2026/12/25/a-markdown-file-isn-t-a-guardrail/",
+          "source": "Stack Overflow Blog"
+        }
+      ]
+    },
     {
       "date": "2026-12-21",
       "title": "The Management Layer — 2026-12-21",
