@@ -111,7 +111,7 @@
     },
     {
       "name": "Tidy First? (Kent Beck)",
-      "url": "https://tidyfirst.substack.com/feed",
+      "url": "https://newsletter.kentbeck.com/feed",
       "weight": 1.10,
       "tags": ["software-design", "engineering-practices"]
     },
@@ -138,6 +138,96 @@
       "url": "https://stackoverflow.blog/feed/",
       "weight": 0.90,
       "tags": ["engineering-culture", "dev-productivity"]
+    },
+    {
+      "name": "Engineering Enablement (Abi Noda)",
+      "url": "https://newsletter.getdx.com/feed",
+      "weight": 1.15,
+      "tags": ["dev-productivity", "engineering-management"]
+    },
+    {
+      "name": "Camille Fournier",
+      "url": "https://skamille.medium.com/feed",
+      "weight": 1.15,
+      "tags": ["engineering-management", "leadership"]
+    },
+    {
+      "name": "Cate Huston",
+      "url": "https://cate.blog/feed/",
+      "weight": 1.10,
+      "tags": ["engineering-management", "leadership"]
+    },
+    {
+      "name": "Lena Reinhard",
+      "url": "https://www.lenareinhard.com/articles?format=rss",
+      "weight": 1.10,
+      "tags": ["engineering-management", "leadership"]
+    },
+    {
+      "name": "IT Revolution",
+      "url": "https://itrevolution.com/articles/feed/",
+      "weight": 1.10,
+      "tags": ["devops", "org-design"]
+    },
+    {
+      "name": "Scarlet Ink (Dave Anderson)",
+      "url": "https://www.scarletink.com/rss/",
+      "weight": 1.05,
+      "tags": ["leadership", "career"]
+    },
+    {
+      "name": "Sean Goedecke",
+      "url": "https://www.seangoedecke.com/rss.xml",
+      "weight": 1.05,
+      "tags": ["staff-engineering", "engineering-culture"]
+    },
+    {
+      "name": "One Useful Thing (Ethan Mollick)",
+      "url": "https://www.oneusefulthing.org/feed",
+      "weight": 1.05,
+      "tags": ["ai", "management"]
+    },
+    {
+      "name": "Silicon Valley Product Group",
+      "url": "https://www.svpg.com/feed/",
+      "weight": 1.00,
+      "tags": ["product", "leadership"]
+    },
+    {
+      "name": "McKinsey Insights",
+      "url": "https://www.mckinsey.com/insights/rss",
+      "weight": 0.95,
+      "tags": ["management", "strategy"]
+    },
+    {
+      "name": "O'Reilly Radar",
+      "url": "https://www.oreilly.com/radar/feed/",
+      "weight": 0.95,
+      "tags": ["technology-strategy", "ai"]
+    },
+    {
+      "name": "Spotify Engineering",
+      "url": "https://engineering.atspotify.com/feed/",
+      "weight": 0.75,
+      "tags": ["engineering-practices", "platform"]
+    },
+    {
+      "name": "Slack Engineering",
+      "url": "https://slack.engineering/feed/",
+      "weight": 0.75,
+      "tags": ["engineering-practices", "systems"]
+    },
+    {
+      "name": "Dropbox Tech",
+      "url": "https://dropbox.tech/feed",
+      "weight": 0.75,
+      "tags": ["engineering-practices", "systems"]
+    },
+    {
+      "name": "Shopify Engineering",
+      "url": "https://shopify.engineering/blog.atom",
+      "weight": 0.75,
+      "tags": ["engineering-practices", "scale"]
     }
   ]
 }

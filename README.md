@@ -174,7 +174,7 @@ reports/              # Archive (optional)
 
 ## Content Sources
 
-### RSS Feeds (23 sources)
+### RSS Feeds (38 sources)
 
 Dedicated to engineering management and leadership:
 - LeadDev
@@ -187,6 +187,12 @@ Dedicated to engineering management and leadership:
 - Engineering Leadership (Gregor Ojstersek)
 - Jacob Kaplan-Moss
 - InfoQ Culture & Methods
+- Engineering Enablement (Abi Noda)
+- Camille Fournier
+- Cate Huston
+- Lena Reinhard
+- Scarlet Ink (Dave Anderson)
+- Sean Goedecke
 
 Management and software practice at large:
 - Harvard Business Review
@@ -196,6 +202,11 @@ Management and software practice at large:
 - Thoughtworks Insights
 - Stack Overflow Blog
 - InfoQ Articles
+- IT Revolution
+- One Useful Thing (Ethan Mollick)
+- Silicon Valley Product Group
+- McKinsey Insights
+- O'Reilly Radar
 
 Engineering blogs:
 - The GitHub Blog
@@ -204,6 +215,10 @@ Engineering blogs:
 - Google Cloud Blog
 - AWS Architecture Blog
 - Netflix TechBlog
+- Spotify Engineering
+- Slack Engineering
+- Dropbox Tech
+- Shopify Engineering
 
 ### Communities
 - Hacker News: stories of the week whose title matches one of the terms in `config/hackernews.json`
