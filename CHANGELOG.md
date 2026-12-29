@@ -15,6 +15,12 @@
 - Atom feeds with a namespace prefix and feeds with relative links are now read
 
 ### Changed
+- 15 sources added: Engineering Enablement, Camille Fournier, Cate Huston,
+  Lena Reinhard, IT Revolution, Scarlet Ink, Sean Goedecke, One Useful Thing,
+  Silicon Valley Product Group, McKinsey Insights, O'Reilly Radar, and the
+  engineering blogs of Spotify, Slack, Dropbox and Shopify
+- Tidy First? is read from `newsletter.kentbeck.com`: the `substack.com`
+  address answered 403 to the GitHub runner
 - Relevance now outweighs recency (`scoringVersion` `3.0.0`). Only 1 article
   in 65 matched a keyword, so the ranking was "the newest from the heaviest
   sources". Keywords are also matched against the item's summary, its feed
