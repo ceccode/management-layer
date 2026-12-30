@@ -3,6 +3,21 @@
 ## [Unreleased]
 
 ### Fixed
+- An edition no longer includes items dated after the instant it refers to:
+  a report regenerated with `--date` took in articles published later, and a
+  feed entry dated in the future got the top recency score
+- Hours that no edition covered: the publishing job starts at a different
+  time every week, so a window of exactly seven days left gaps. The window now
+  reaches back to where the previous edition stopped (`methodology.collectedUntil`
+  in the JSON report), within twice `lookbackDays`
+- An item already published by a previous edition is not published again
+- The historical context carried two past reports, not the four of `ragWeeks`:
+  the first report over the word budget was dropped with all the older ones.
+  It is now shortened, and `maxRagWords` is 4000
+- A report regenerated for a past date no longer reads itself, or later
+  reports, as its history
+- A failed LLM request is sent again, up to three attempts, on a network
+  error, a 429 or a 5xx: one busy moment left the edition without analysis
 - "Temi della settimana" was empty in every LLM-generated report: the section
   parser stopped at the first `###` sub-heading
 - JSON reports listed three hard-coded themes instead of the ones of the week

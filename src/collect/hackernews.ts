@@ -22,13 +22,14 @@ export interface HackerNewsStory {
  */
 export function searchUrl(query: string, config: HackerNewsConfig, lookbackDays: number, now: Date): string {
   const since = Math.floor(getDateDaysAgo(lookbackDays, now).getTime() / 1000);
+  const until = Math.floor(now.getTime() / 1000);
 
   const parameters = new URLSearchParams({
     query,
     tags: 'story',
     restrictSearchableAttributes: 'title',
     typoTolerance: 'false',
-    numericFilters: `created_at_i>${since},points>=${config.minPoints}`,
+    numericFilters: `created_at_i>${since},created_at_i<=${until},points>=${config.minPoints}`,
     hitsPerPage: String(config.hitsPerQuery),
   });
 

@@ -96,8 +96,11 @@ describe('hacker news', () => {
 
     it('keeps to the lookback window and to stories with enough points', () => {
       const since = Date.parse('2026-11-09T12:00:00.000Z') / 1000;
+      const until = NOW.getTime() / 1000;
 
-      expect(url.searchParams.get('numericFilters')).toBe(`created_at_i>${since},points>=10`);
+      expect(url.searchParams.get('numericFilters')).toBe(
+        `created_at_i>${since},created_at_i<=${until},points>=10`
+      );
       expect(url.searchParams.get('hitsPerPage')).toBe('20');
     });
   });

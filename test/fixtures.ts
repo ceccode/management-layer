@@ -43,6 +43,7 @@ export function aReport(overrides: Partial<Report> = {}): Report {
       divergences: '• una divergenza',
     },
     lookbackDays: 7,
+    collectedUntil: '2026-11-16T07:00:00.000Z',
     ...overrides,
   };
 }

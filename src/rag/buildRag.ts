@@ -10,80 +10,85 @@ interface ReportMeta {
   path: string;
 }
 
-async function findRecentReports(weeksBack: number): Promise<ReportMeta[]> {
+/** The latest `weeksBack` reports published before `date`: a report is not its own history. */
+async function findRecentReports(weeksBack: number, date: string): Promise<ReportMeta[]> {
   const reportsDir = join(process.cwd(), 'public', 'reports');
-  
+
   if (!existsSync(reportsDir)) {
     return [];
   }
-  
+
   const files = await readdir(reportsDir);
-  const reportFiles = files.filter(f => f.endsWith('.management-layer.md'));
-  
-  const reports: ReportMeta[] = reportFiles.map(filename => {
-    const dateMatch = filename.match(/^(\d{4}-\d{2}-\d{2})/);
-    const date = dateMatch ? dateMatch[1] : '';
-    return {
-      date,
+  const reports: ReportMeta[] = files
+    .filter(filename => filename.endsWith('.management-layer.md'))
+    .map(filename => ({
+      date: filename.match(/^(\d{4}-\d{2}-\d{2})/)?.[1] ?? '',
       path: join(reportsDir, filename),
-    };
-  });
-  
+    }))
+    .filter(report => report.date < date);
+
   reports.sort((a, b) => b.date.localeCompare(a.date));
-  
+
   return reports.slice(0, weeksBack);
 }
 
-export async function buildRAGContext(weeksBack: number, maxWords: number): Promise<string> {
-  const reports = await findRecentReports(weeksBack);
-  
+export interface PastWeek {
+  date: string;
+  /** The analysis sections of that week's report, empty when it has none. */
+  sections: string;
+}
+
+/**
+ * The analysis of the past weeks, newest first, within `maxWords`. The week
+ * that overflows the budget is shortened: dropping it would drop the older ones too.
+ */
+export function composeContext(weeks: PastWeek[], maxWords: number): string {
+  const parts: string[] = [];
+  let remaining = maxWords;
+
+  for (const week of weeks) {
+    if (remaining <= 0) {
+      break;
+    }
+
+    if (!week.sections) {
+      continue;
+    }
+
+    const sections = truncateWords(week.sections, remaining);
+    parts.push(`---\nSettimana: ${week.date}\n\n${sections}`);
+    remaining -= countWords(sections);
+  }
+
+  return parts.join('\n\n');
+}
+
+async function readWeek(report: ReportMeta): Promise<PastWeek> {
+  try {
+    return { date: report.date, sections: extractLLMSections(await readFile(report.path, 'utf-8')) };
+  } catch (error) {
+    log('warn', `Failed to read report ${report.path}:`, error);
+    return { date: report.date, sections: '' };
+  }
+}
+
+export async function buildRAGContext(weeksBack: number, maxWords: number, date: string): Promise<string> {
+  const reports = await findRecentReports(weeksBack, date);
+
   if (reports.length === 0) {
     log('info', 'No previous reports found for RAG context');
     return '';
   }
-  
-  log('info', `Found ${reports.length} recent reports for RAG context`);
-  
-  let contextParts: string[] = [];
-  let totalWords = 0;
-  
-  for (const report of reports) {
-    try {
-      const content = await readFile(report.path, 'utf-8');
-      const llmSections = extractLLMSections(content);
-      
-      if (!llmSections) {
-        continue;
-      }
-      
-      const sectionWords = countWords(llmSections);
-      
-      if (totalWords + sectionWords > maxWords) {
-        break;
-      }
-      
-      contextParts.push(`---\nSettimana: ${report.date}\n\n${llmSections}`);
-      totalWords += sectionWords;
-    } catch (error) {
-      log('warn', `Failed to read report ${report.path}:`, error);
-    }
-  }
-  
-  let context = contextParts.join('\n\n');
-  
-  if (countWords(context) > maxWords) {
-    context = truncateWords(context, maxWords);
-  }
-  
+
+  const weeks = await Promise.all(reports.map(readWeek));
+  const context = composeContext(weeks, maxWords);
+
   const ragDir = join(process.cwd(), 'rag');
-  if (!existsSync(ragDir)) {
-    await mkdir(ragDir, { recursive: true });
-  }
-  
-  const ragPath = join(ragDir, 'rag_context.txt');
-  await writeFile(ragPath, context, 'utf-8');
-  
-  log('success', `Built RAG context: ${totalWords} words from ${contextParts.length} reports`);
-  
+  await mkdir(ragDir, { recursive: true });
+  await writeFile(join(ragDir, 'rag_context.txt'), context, 'utf-8');
+
+  const used = weeks.filter(week => context.includes(`Settimana: ${week.date}`)).length;
+  log('success', `Built RAG context: ${countWords(context)} words from ${used} of ${reports.length} reports`);
+
   return context;
 }

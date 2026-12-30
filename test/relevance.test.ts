@@ -110,7 +110,7 @@ describe('judgeRelevance', () => {
   });
 
   it('gives no verdict when the request fails or the answer is unusable', async () => {
-    vi.stubGlobal('fetch', answering('error', 500));
+    vi.stubGlobal('fetch', answering('error', 400));
     expect(await judgeRelevance(candidates, config)).toBeNull();
 
     vi.stubGlobal('fetch', answering('Non posso valutare.'));
