@@ -82,11 +82,19 @@ describe('generateLLMContent', () => {
     ) as unknown as typeof fetch;
   }
 
+  /** Lets the pauses between attempts pass at once. */
+  async function withoutWaiting<T>(promise: Promise<T>): Promise<T> {
+    await vi.runAllTimersAsync();
+    return promise;
+  }
+
   beforeEach(() => {
     vi.stubEnv('LLM_API_KEY', 'test-key');
+    vi.useFakeTimers({ toFake: ['setTimeout'] });
   });
 
   afterEach(() => {
+    vi.useRealTimers();
     vi.unstubAllEnvs();
     vi.unstubAllGlobals();
   });
@@ -127,6 +135,53 @@ describe('generateLLMContent', () => {
     expect(bodies[1].temperature).toBe(0.4);
   });
 
+  describe('when a request fails', () => {
+    const good = '## Executive Summary\nSintesi.';
+
+    function failingFirst(failure: () => Promise<Response>): typeof fetch {
+      return vi.fn()
+        .mockImplementationOnce(failure)
+        .mockImplementation(async () => new Response(JSON.stringify({ choices: [{ message: { content: good } }] }))) as unknown as typeof fetch;
+    }
+
+    it.each([429, 500, 503])('tries again after a %i', async status => {
+      const fetchMock = failingFirst(async () => new Response('busy', { status }));
+      vi.stubGlobal('fetch', fetchMock);
+
+      const analysis = await withoutWaiting(generateLLMContent(input, enabled));
+
+      expect(analysis.executiveSummary).toBe('Sintesi.');
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+    });
+
+    it('tries again when the request does not get through', async () => {
+      const fetchMock = failingFirst(async () => { throw new TypeError('fetch failed'); });
+      vi.stubGlobal('fetch', fetchMock);
+
+      const analysis = await withoutWaiting(generateLLMContent(input, enabled));
+
+      expect(analysis.executiveSummary).toBe('Sintesi.');
+    });
+
+    it('gives up after three attempts', async () => {
+      const fetchMock = answering('busy', 503);
+      vi.stubGlobal('fetch', fetchMock);
+
+      await withoutWaiting(generateLLMContent(input, enabled));
+
+      expect(fetchMock).toHaveBeenCalledTimes(3);
+    });
+
+    it('does not repeat a request the API rejects', async () => {
+      const fetchMock = answering('bad request', 400);
+      vi.stubGlobal('fetch', fetchMock);
+
+      await withoutWaiting(generateLLMContent(input, enabled));
+
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    });
+  });
+
   describe('when there is no analysis', () => {
     it('says so and states only what was collected, when the LLM is disabled', async () => {
       const analysis = await generateLLMContent(input, disabled);
@@ -147,7 +202,7 @@ describe('generateLLMContent', () => {
     it('does not invent themes when the LLM request fails', async () => {
       vi.stubGlobal('fetch', answering('rate limited', 429));
 
-      expect(await generateLLMContent(input, enabled)).toMatchObject({ themes: '', signals: '', divergences: '' });
+      expect(await withoutWaiting(generateLLMContent(input, enabled))).toMatchObject({ themes: '', signals: '', divergences: '' });
     });
 
     it('does not publish an answer that has none of the expected sections', async () => {

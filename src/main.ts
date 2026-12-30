@@ -10,6 +10,7 @@ import { scoreItems, selectTopItems, shortlistArticles } from './score/score.js'
 import { buildRAGContext } from './rag/buildRag.js';
 import { generateLLMContent } from './llm/generate.js';
 import { judgeRelevance } from './llm/relevance.js';
+import { lookbackDaysSince, readHistory } from './report/history.js';
 import { reportTitle, type Report, type ReportCounts } from './report/report.js';
 import { generateReportMarkdown } from './render/reportMarkdown.js';
 import { generateTelegramMarkdown } from './render/telegramMarkdown.js';
@@ -110,12 +111,24 @@ async function withJudgedArticles(scoredItems: Item[], config: Config): Promise<
   return [...judged, ...scoredItems.filter(item => item.type === 'discussion')];
 }
 
-async function buildReport(options: CLIOptions, config: Config): Promise<Report> {
+/** Stretches the window back to where the previous edition stopped. */
+function withWindowSince(previousUntil: string | undefined, config: Config, now: Date): Config {
+  const lookbackDays = lookbackDaysSince(previousUntil, now, config.feeds.lookbackDays);
+  log('info', `Collecting the last ${lookbackDays.toFixed(2)} days`);
+
+  return { ...config, feeds: { ...config.feeds, lookbackDays } };
+}
+
+async function buildReport(options: CLIOptions, configured: Config): Promise<Report> {
+  const history = await readHistory(options.date, configured.feeds.lookbackDays);
+  const config = withWindowSince(history.collectedUntil, configured, options.referenceTime);
+
   const collected = await collect(config, options.referenceTime);
   const counts = countSources(collected, config);
 
   log('info', 'Deduplicating items...');
-  const items = deduplicateItems([...collected.articles, ...collected.discussions]);
+  const items = deduplicateItems([...collected.articles, ...collected.discussions])
+    .filter(item => !history.publishedUrls.has(item.url));
 
   log('info', 'Scoring items...');
   const scoredItems = scoreItems(items, config.keywords.keywords, options.referenceTime);
@@ -125,7 +138,7 @@ async function buildReport(options: CLIOptions, config: Config): Promise<Report>
   const selected = selectTopItems(eligible, TOP_ITEMS, TOP_DISCUSSIONS, MAX_ITEMS_PER_SOURCE);
 
   log('info', 'Building RAG context...');
-  const ragContext = await buildRAGContext(config.llm.ragWeeks, config.llm.maxRagWords);
+  const ragContext = await buildRAGContext(config.llm.ragWeeks, config.llm.maxRagWords, options.date);
 
   log('info', 'Generating LLM content...');
   const analysis = await generateLLMContent(
@@ -145,7 +158,8 @@ async function buildReport(options: CLIOptions, config: Config): Promise<Report>
     counts,
     selected,
     analysis,
-    lookbackDays: config.feeds.lookbackDays,
+    lookbackDays: Math.round(config.feeds.lookbackDays),
+    collectedUntil: options.referenceTime.toISOString(),
   };
 }
 

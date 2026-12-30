@@ -23,6 +23,15 @@ describe('isWithinDays', () => {
     expect(isWithinDays('2026-11-09T11:59:59.000Z', 7, now)).toBe(false);
   });
 
+  it('rejects a date after the reference instant', () => {
+    expect(isWithinDays('2026-11-16T12:00:01.000Z', 7, now)).toBe(false);
+  });
+
+  it('measures a window of a fraction of a day', () => {
+    expect(isWithinDays('2026-11-09T01:00:00.000Z', 7.5, now)).toBe(true);
+    expect(isWithinDays('2026-11-08T23:00:00.000Z', 7.5, now)).toBe(false);
+  });
+
   it('rejects a date it cannot parse', () => {
     expect(isWithinDays('not a date', 7, now)).toBe(false);
   });

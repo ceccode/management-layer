@@ -26,6 +26,8 @@ export interface JsonReport {
   paths: ReportPaths;
   methodology: {
     lookbackDays: number;
+    /** Missing in reports published before this was recorded. */
+    collectedUntil?: string;
     scoringVersion: string;
   };
 }
@@ -57,6 +59,7 @@ export function generateReportJson(report: Report): JsonReport {
     paths: reportPaths(report.weekDate),
     methodology: {
       lookbackDays: report.lookbackDays,
+      collectedUntil: report.collectedUntil,
       scoringVersion: SCORING_VERSION,
     },
   };

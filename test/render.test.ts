@@ -50,6 +50,7 @@ describe('generateReportJson', () => {
     expect(json.itemsTopDiscussions).toEqual([post]);
     expect(json.counts).toEqual({ articles: 25, discussions: 0, feeds: 11, communities: 6 });
     expect(json.methodology.lookbackDays).toBe(7);
+    expect(json.methodology.collectedUntil).toBe('2026-11-16T07:00:00.000Z');
   });
 });
 

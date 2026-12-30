@@ -23,7 +23,10 @@ export interface Report {
   counts: ReportCounts;
   selected: SelectedItems;
   analysis: Analysis;
+  /** Whole days of the collection window, as the report states them. */
   lookbackDays: number;
+  /** The instant the collection window ended, where the next edition starts from. */
+  collectedUntil: string;
 }
 
 export function reportTitle(weekDate: string): string {
