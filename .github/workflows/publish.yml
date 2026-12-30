@@ -5,6 +5,11 @@ on:
     - cron: '0 7 * * 1'
   workflow_dispatch:
 
+# Two runs at once would both push a report: the second waits for the first.
+concurrency:
+  group: publish-report
+  cancel-in-progress: false
+
 permissions:
   contents: write
   pages: write

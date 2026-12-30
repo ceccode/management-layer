@@ -5,5 +5,5 @@
   "maxTokens": 2000,
   "ragWeeks": 4,
   "maxRagWords": 4000,
-  "rerankCandidates": 30
+  "rerankCandidates": 50
 }
