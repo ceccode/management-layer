@@ -1,4 +1,5 @@
 import type { Report } from '../report/report.js';
+import { markdownLinkText } from '../utils/truncate.js';
 import { SECTION_TITLES, divergencesHeading, hasFindings } from '../report/sections.js';
 
 export function generateReportMarkdown(report: Report): string {
@@ -39,7 +40,7 @@ ${selected.topArticles.map((item, i) => {
     month: 'short', 
     year: 'numeric' 
   });
-  return `${i + 1}. **[${item.title}](${item.url})**  \n   📰 ${item.source} • ${date}`;
+  return `${i + 1}. **[${markdownLinkText(item.title)}](${item.url})**  \n   📰 ${item.source} • ${date}`;
 }).join('\n\n')}
 
 `;
@@ -47,7 +48,7 @@ ${selected.topArticles.map((item, i) => {
   const topDiscussionsSection = hasDiscussions ? `## Top discussioni delle community
 
 ${selected.topDiscussions.map(item => {
-  return `- **${item.community}**: [${item.title}](${item.url})  \n  ↑ ${item.upvotes} • 💬 ${item.commentsCount}`;
+  return `- **${item.community}**: [${markdownLinkText(item.title)}](${item.url})  \n  ↑ ${item.upvotes} • 💬 ${item.commentsCount}`;
 }).join('\n\n')}
 
 ` : '';

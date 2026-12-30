@@ -3,7 +3,7 @@ import type { Item, LLMConfig } from '../config/schema.js';
 import { log } from '../utils/logging.js';
 import { completeChat } from './chat.js';
 
-const MAX_TOKENS = 4000;
+const MAX_TOKENS = 8000;
 
 const CURATOR_PROMPT_IT = `Sei il curatore di una newsletter settimanale su come la tecnologia viene guidata e gestita: leadership, engineering management, organizzazione dei team, cultura e pratiche di lavoro nelle organizzazioni software.
 

@@ -37,6 +37,16 @@ describe('parseArgs', () => {
     expect(() => parseArgs(['--date', '2024-13-45'], NOW)).toThrow('Invalid --date');
   });
 
+  it('rejects a day the month does not have', () => {
+    expect(() => parseArgs(['--date', '2026-02-31'], NOW)).toThrow('Invalid --date');
+  });
+
+  it('rejects a flag it does not know, or one left without its value', () => {
+    expect(() => parseArgs(['--no-redit'], NOW)).toThrow('Unknown option "--no-redit"');
+    expect(() => parseArgs(['--date'], NOW)).toThrow('--date needs a value');
+    expect(() => parseArgs(['--rag-k'], NOW)).toThrow('--rag-k needs a value');
+  });
+
   it('rejects a lookback that is not a positive integer', () => {
     expect(() => parseArgs(['--rag-k', 'many'], NOW)).toThrow('Invalid --rag-k');
     expect(() => parseArgs(['--rag-k', '0'], NOW)).toThrow('Invalid --rag-k');

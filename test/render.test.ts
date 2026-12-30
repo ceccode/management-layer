@@ -193,3 +193,23 @@ describe('generateTelegramMarkdown', () => {
     expect(message).toContain('*Temi della settimana*');
   });
 });
+
+describe('a title with square brackets', () => {
+  const bracketed = anArticle({ title: '[Outliers] How to persuade', url: 'https://example.com/outliers' });
+  const thread = aDiscussion({ title: 'Ask HN: [2026] who is hiring?', community: 'Hacker News', url: 'https://news.ycombinator.com/item?id=1' });
+  const report = aReport({ selected: { topArticles: [bracketed], topDiscussions: [thread] } });
+
+  it('is escaped in the links of the report, so that they stay links', () => {
+    const markdown = generateReportMarkdown(report);
+
+    expect(markdown).toContain('[\\[Outliers\\] How to persuade](https://example.com/outliers)');
+    expect(markdown).toContain('[Ask HN: \\[2026\\] who is hiring?](https://news.ycombinator.com/item?id=1)');
+  });
+
+  it('is written with round brackets in the Telegram message, which cannot escape them', () => {
+    const message = generateTelegramMarkdown(report);
+
+    expect(message).toContain('[(Outliers) How to persuade](https://example.com/outliers)');
+    expect(message).toContain('[Ask HN: (2026) who is hiring?](https://news.ycombinator.com/item?id=1)');
+  });
+});

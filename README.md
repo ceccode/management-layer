@@ -258,7 +258,7 @@ matches carry up to three times the weight of recency.
 
 ### Relevance judged by the LLM
 
-Keywords cannot tell what an article is about. So the 30 best-scored articles
+Keywords cannot tell what an article is about. So the 50 best-scored articles
 (`rerankCandidates` in `config/llm.json`, at most 6 per source) are given to the
 LLM with their summaries, and it grades each from 0 (off topic) to 3 with a
 one-line reason. The final list is ordered by grade, then by score; articles

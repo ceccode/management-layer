@@ -3,6 +3,13 @@
 ## [Unreleased]
 
 ### Fixed
+- `--date` rejected only malformed dates: `2026-02-31` was read as March 3rd
+- An unknown flag, or `--date` and `--rag-k` without a value, was ignored in
+  silence; it now stops the run
+- A title with square brackets broke its link in the report and in the
+  Telegram message
+- Two publishing runs at once could both push a report: the workflow now
+  runs one at a time
 - An edition no longer includes items dated after the instant it refers to:
   a report regenerated with `--date` took in articles published later, and a
   feed entry dated in the future got the top recency score
@@ -30,6 +37,8 @@
 - Atom feeds with a namespace prefix and feeds with relative links are now read
 
 ### Changed
+- The LLM judges the 50 best-scored articles instead of 30: with 38 sources
+  a relevant article with no keyword was less likely to reach it
 - 15 sources added: Engineering Enablement, Camille Fournier, Cate Huston,
   Lena Reinhard, IT Revolution, Scarlet Ink, Sean Goedecke, One Useful Thing,
   Silicon Valley Product Group, McKinsey Insights, O'Reilly Radar, and the

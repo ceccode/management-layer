@@ -1,7 +1,7 @@
 import type { Item } from '../config/schema.js';
 import type { Report } from '../report/report.js';
 import { themeTitles } from '../report/sections.js';
-import { truncateText } from '../utils/truncate.js';
+import { telegramLinkText, truncateText } from '../utils/truncate.js';
 
 const MAX_MESSAGE_LENGTH = 1200;
 const DISCLAIMER = '_Disclaimer: contenuto informativo. Nessuna consulenza._';
@@ -23,7 +23,7 @@ const LAYOUTS: Layout[] = [
 
 function articlesSection(articles: Item[], layout: Layout): string {
   const lines = articles.slice(0, layout.articles).map((item, i) => {
-    const link = `${i + 1}. [${truncateText(item.title, layout.titleLength)}](${item.url})`;
+    const link = `${i + 1}. [${telegramLinkText(truncateText(item.title, layout.titleLength))}](${item.url})`;
     return layout.showSource ? `${link} — ${item.source}` : link;
   });
 
@@ -32,7 +32,7 @@ function articlesSection(articles: Item[], layout: Layout): string {
 
 function discussionsSection(discussions: Item[], layout: Layout): string {
   const lines = discussions.slice(0, layout.discussions).map(item => {
-    const title = truncateText(item.title, 70);
+    const title = telegramLinkText(truncateText(item.title, 70));
     return `• ${item.community} — [${title}](${item.url}) (↑${item.upvotes} 💬${item.commentsCount})`;
   });
 

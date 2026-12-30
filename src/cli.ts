@@ -13,8 +13,10 @@ export interface CLIOptions {
 }
 
 function parseReportDate(value: string): string {
+  // Date accepts February 31st and reads it as March 3rd: a real day reads back as itself.
+  const parsed = new Date(`${value}T00:00:00Z`);
   const isCalendarDate =
-    /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(new Date(`${value}T00:00:00Z`).getTime());
+    /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(parsed.getTime()) && formatDate(parsed) === value;
 
   if (!isCalendarDate) {
     throw new Error(`Invalid --date "${value}": expected YYYY-MM-DD`);
@@ -50,19 +52,29 @@ export function parseArgs(args: string[], now: Date): CLIOptions {
   let noLlm = false;
   let ragK: number | undefined;
 
+  const valueOf = (flag: string, index: number): string => {
+    if (index >= args.length) {
+      throw new Error(`${flag} needs a value`);
+    }
+
+    return args[index];
+  };
+
   for (let i = 0; i < args.length; i++) {
     const arg = args[i];
 
-    if (arg === '--date' && i + 1 < args.length) {
-      date = parseReportDate(args[++i]);
+    if (arg === '--date') {
+      date = parseReportDate(valueOf(arg, ++i));
     } else if (arg === '--no-reddit') {
       noReddit = true;
     } else if (arg === '--no-hn') {
       noHackerNews = true;
     } else if (arg === '--no-llm') {
       noLlm = true;
-    } else if (arg === '--rag-k' && i + 1 < args.length) {
-      ragK = parsePositiveInteger('--rag-k', args[++i]);
+    } else if (arg === '--rag-k') {
+      ragK = parsePositiveInteger(arg, valueOf(arg, ++i));
+    } else {
+      throw new Error(`Unknown option "${arg}"`);
     }
   }
 
